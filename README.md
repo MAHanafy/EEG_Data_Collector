@@ -1,21 +1,30 @@
-# EEG_DATA_Collector
+# EEG Data Collector
 
-This repository provides tools and scripts for collecting, organizing, and preprocessing EEG data for motor imagery BCI research.
+A Python desktop application for recording motor imagery EEG sessions with an OpenBCI Cyton Daisy board (16 channels). Each recording is saved as an `.npz` file with the EEG signal, the task labels, and timestamps.
 
-## Features
-- Structured data storage for multiple subjects and sessions
-- Scripts for data acquisition, filtering, and annotation
-- Compatible with the Motor_Imagery_WS_CS analysis pipeline
+## Install
+```bash
+pip install -r requirements.txt
+```
 
-## How to Use
-1. Place raw EEG data files in the `data/` directory
-2. Use provided scripts in `Data_Collector/` to preprocess and organize your data
-3. Export processed data for use in the analysis pipeline
+## Run
+Connect the OpenBCI dongle, then start the application:
+```bash
+python main.py
+```
 
-## Repository Structure
-- `data/` — Raw and preprocessed EEG data
-- `Data_Collector/` — Scripts for data handling and preprocessing
+The session settings (subject, run number, number of cues, and the plan, task, and rest times) are stored in `exp3_config.json`. Filter settings are in `filter.json`.
 
----
+## Repository structure
+- `main.py`: starts the application
+- `gui/`: windows for the signals and the motor imagery experiment
+- `utils/`: device connections, filters, and data streaming
+- `tools/`: helper scripts
+- `sdk/`: Vernier sensor files
+- `data/`: recorded sessions
 
-For questions or contributions, please open an issue or pull request.
+## Related repositories
+- Dataset: https://github.com/MAHanafy/EEG_dataset_H_F
+- Analysis code: https://github.com/MAHanafy/Motor_Imagery_WS_CS_P
+
+For questions, please open an issue.
